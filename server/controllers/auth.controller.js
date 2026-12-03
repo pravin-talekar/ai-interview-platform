@@ -14,9 +14,13 @@ export const googleAuth = async (req,res) => {
         }
         let token = await genToken(user._id)
         res.cookie("token" , token , {
-            http:true,
-            secure:false,
-            sameSite:"strict",
+            // http:true,
+            httpOnly: true,
+            // secure:false,
+            secure: true,
+            // sameSite:"strict",
+            sameSite: "none",
+            path: "/",
             maxAge:7 * 24 * 60 * 60 * 1000
         })
 
